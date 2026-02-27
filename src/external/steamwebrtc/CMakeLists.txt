@@ -7,9 +7,12 @@ find_package(OpenSSL REQUIRED)
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
-# We need to pin to an old version of abseil
-#find_package(absl QUIET)
-set(absl_FOUND OFF)
+# Use vcpkg abseil if already available (e.g. from protobuf dependency)
+if(TARGET absl::base)
+	set(absl_FOUND ON)
+else()
+	set(absl_FOUND OFF)
+endif()
 
 if(NOT absl_FOUND)
 	set(STEAMWEBRTC_ABSL_SOURCE submodule PARENT_SCOPE)
